@@ -2992,24 +2992,10 @@ body.pd-open { overflow: hidden; }
 nav.on-dark .nav-links > li > a, nav.on-dark .nav-links > li > .nav-drop-btn, nav.on-dark .nav-cta { color:#3FBF73 !important; opacity:1 !important; }
 nav.on-dark .nav-cta { border-color:rgba(63,191,115,.55) !important; }
 .hero-santa { color:#E0262C; }
-.hero-mbr { display:none; }
+.hero-o { display:none; }
 .hero-tagline a { color:rgba(255,255,255,.88); text-decoration:underline; text-underline-offset:.3em; display:inline-block; padding:.5rem .6rem; margin:-.5rem -.6rem; }
-@media (max-width:768px) { .hero-mbr { display:inline; } .hero-title { line-height:1.18; } }
-/* 세로 휴대폰: 가로 영상을 메뉴 아래 띠로(PC와 같은 화면 비율), 글자는 그 아래 흰 바탕에 — 글자와 그림이 겹치지 않게 */
-@media (max-width:768px) and (orientation:portrait) {
-  .hero-sticky { --hv: 56.25vw; justify-content:flex-start; }
-  .hero-video { inset:auto; top:60px; left:0; width:100%; height:var(--hv); }
-  .hero-copy { margin-top:calc(60px + var(--hv) + 2.4rem); padding:0 1rem; }
-  .hero-eyebrow, .hero-sticky.going-dark .hero-eyebrow { color:#8a6d3b; text-shadow:none; font-size:9px; letter-spacing:.2em; margin-bottom:1.5rem; }
-  .hero-title, .hero-sticky.going-dark .hero-title { color:#0a0a0a; text-shadow:none; }
-  .hero-bridge { color:#0a0a0a; text-shadow:none; }
-  .hero-tagline { text-shadow:none; }
-  .hero-tagline a { color:#3a3a3c; }
-  .hero-lx { top:calc(60px + var(--hv) + 9rem); width:72vw; filter:invert(1) blur(32px); opacity:0; }
-  .hero-scroll-hint span, .hero-sticky.going-dark .hero-scroll-hint span { color:rgba(0,0,0,.42); text-shadow:none; }
-  .scroll-bar, .hero-sticky.going-dark .scroll-bar { background:linear-gradient(to bottom, rgba(0,0,0,.4), transparent); }
-}
-@media (max-width:768px) and (orientation:portrait) and (max-height:660px) { .hero-scroll-hint { display:none; } }
+/* 세로 휴대폰은 원래 대문(하루 90분의 거실)으로 — 휴대폰용 겨울 영상을 따로 만들 때까지 */
+@media (max-width:768px) and (orientation:portrait) { .hero-w { display:none !important; } span.hero-o { display:inline; } p.hero-o { display:block; } }
 </style>
 </head>
 <body>
@@ -3090,13 +3076,14 @@ nav.on-dark .nav-cta { border-color:rgba(63,191,115,.55) !important; }
       (function(){
         // 2026-08-25 LCP 보정: 영상(2.3MB)을 첫 화면 로고보다 먼저 받지 않도록 window load 후 붙임 (포스터가 그동안 표시)
         var v = document.getElementById('heroVideo');
+        if (window.matchMedia && window.matchMedia('(max-width:768px) and (orientation:portrait)').matches) v.poster = 'hero-drive-poster.jpg'; /* 세로 휴대폰은 원래 대문 */
         function attach(){
           if(!v.offsetParent) return; /* 숨김 상태(10월 이벤트 hero)면 영상 2.3MB를 받지 않음 */
           var s = document.createElement('source');
           // 세로로 든 휴대폰·태블릿은 장면마다 주인공이 보이게 다시 잡은 세로판(720×1280), 그 밖은 가로판(1080p)
           var mq = function(q){ return window.matchMedia && window.matchMedia(q).matches; };
-          // 세로 휴대폰=가로 영상 그대로 위쪽 띠(720p), 글자는 아래 흰 바탕 / 세로 태블릿=화면 가득 세로판 / 그 밖=가로판(1080p)
-          s.src = mq('(max-width:768px) and (orientation:portrait)') ? 'hero-winter-720.mp4'
+          // 세로 휴대폰=원래 대문 영상(휴대폰용 겨울 영상을 따로 만들 때까지) / 세로 태블릿=겨울 세로판 / 그 밖=겨울 가로판
+          s.src = mq('(max-width:768px) and (orientation:portrait)') ? 'hero-drive.mp4'
                 : mq('(max-width:1024px) and (orientation:portrait)') ? 'hero-winter-m.mp4' : 'hero-winter.mp4';
           s.type = 'video/mp4';
           v.appendChild(s);
@@ -3111,10 +3098,12 @@ nav.on-dark .nav-cta { border-color:rgba(63,191,115,.55) !important; }
     <div class="hero-copy" id="heroCopy">
       <p class="hero-eyebrow">Solar Gard Premium · Saint-Gobain · Since 1985</p>
       <h1 class="hero-title">
-        <span class="hero-santa">산타</span>는 <em>밤에만</em><br class="hero-mbr"> 운전합니다.
+        <span class="hero-w"><span class="hero-santa">산타</span>는 <em>밤에만</em> 운전합니다.</span><span class="hero-o">하루 90분의 <em>거실</em>.</span>
       </h1>
-      <p class="hero-bridge">밤에도 잘 보이는 썬팅, 더 엘엑스.</p>
-      <p class="hero-tagline"><a href="winter-film-2026.mp4" target="_blank" rel="noopener">소리 켜고 전체 보기 · 51초</a></p>
+      <p class="hero-bridge hero-w">밤에도 잘 보이는 썬팅, 더 엘엑스.</p>
+      <p class="hero-tagline hero-w"><a href="winter-film-2026.mp4" target="_blank" rel="noopener">소리 켜고 전체 보기 · 51초</a></p>
+      <p class="hero-bridge hero-o">매일 들어가는 공간.</p>
+      <p class="hero-tagline hero-o">차 안을 공간으로 설계한 최초의 필름</p>
     </div>
     <div class="hero-scroll-hint">
       <span>Scroll</span>
@@ -4398,11 +4387,6 @@ function updateNavTheme() {
     const r = _navDarkSecs[i].getBoundingClientRect();
     if (r.top <= line && r.bottom > line) { dark = true; break; }
   }
-  /* 2026-12 겨울 대문: 세로 휴대폰은 대문이 흰 바탕이라 대문 위에서도 밝은 메뉴 */
-  if (dark && window.matchMedia && window.matchMedia('(max-width:768px) and (orientation:portrait)').matches) {
-    const hr = document.getElementById('hero').getBoundingClientRect();
-    if (hr.top <= line && hr.bottom > line) dark = false;
-  }
   mainNav.classList.toggle('on-dark', dark);
 }
 
@@ -4420,16 +4404,13 @@ function updateHero() {
   heroCopy.style.opacity = (1 - cp).toFixed(3);
 
   const bgP = Math.max(0, Math.min(1, (p - 0.3) / 0.7));
-  /* 2026-12 겨울 대문: 세로 휴대폰은 흰 바탕 그대로 — 스크롤해도 바탕·메뉴 색이 바뀌지 않고 로고만 검정으로 또렷해진다 */
-  const _mp = window.matchMedia && window.matchMedia('(max-width:768px) and (orientation:portrait)').matches;
-  const g = _mp ? 255 : Math.round(255 * (1 - bgP) + 10 * bgP);
+  const g = Math.round(255 * (1 - bgP) + 10 * bgP);
   heroSticky.style.backgroundColor = `rgb(${g},${g},${g})`;
-  if (_mp) { heroLx.style.filter = `invert(1) blur(${(32 * (1 - p)).toFixed(1)}px)`; heroLx.style.opacity = p.toFixed(3); } /* 흰 바탕에선 처음에 로고가 얼룩처럼 비치지 않게 0에서 시작 */
 
   // Hero에 영상 배경 → 항상 어두운 톤. nav/cursor는 진입 즉시 light 모드
-  if (_mp) mainNav.classList.remove('on-dark'); else mainNav.classList.add('on-dark');
+  mainNav.classList.add('on-dark');
   cur.classList.add('light');
-  if (bgP > 0.4 && !_mp) {
+  if (bgP > 0.4) {
     heroSticky.classList.add('going-dark');
   } else {
     heroSticky.classList.remove('going-dark');

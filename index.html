@@ -2995,6 +2995,19 @@ nav.on-dark .nav-cta { border-color:rgba(63,191,115,.55) !important; }
 .hero-mbr { display:none; }
 .hero-tagline a { color:rgba(255,255,255,.88); text-decoration:underline; text-underline-offset:.3em; display:inline-block; padding:.5rem .6rem; margin:-.5rem -.6rem; }
 @media (max-width:768px) { .hero-mbr { display:inline; } .hero-title { line-height:1.18; } }
+/* 세로 휴대폰: 영상(4:5)을 위에, 글자는 그 아래 버건디 바탕에 — 글자와 그림이 겹치지 않게. 작은 폰은 영상 높이를 줄여 글자가 한 화면에 들어오게 */
+@media (max-width:768px) and (orientation:portrait) {
+  .hero-sticky { --hv: min(125vw, calc(100vh - 232px)); background:#6B0F1F; justify-content:flex-start; }
+  @supports (height: 100svh) { .hero-sticky { --hv: min(125vw, calc(100svh - 232px)); } }
+  .hero-video { inset:auto; top:0; left:0; width:100%; height:var(--hv); }
+  .hero-copy { margin-top:calc(var(--hv) + 1.5rem); padding:0 1rem; }
+  .hero-eyebrow, .hero-sticky.going-dark .hero-eyebrow { color:rgba(255,255,255,.72); margin-bottom:1rem; font-size:9px; letter-spacing:.2em; }
+  .hero-santa { color:inherit; }
+  .hero-bridge { margin-top:1rem; }
+  .hero-tagline { margin-top:.7rem; }
+  .hero-lx { top:calc(var(--hv) + 6.4rem); width:72vw; }
+  .hero-scroll-hint { display:none; }
+}
 </style>
 </head>
 <body>
@@ -3079,8 +3092,10 @@ nav.on-dark .nav-cta { border-color:rgba(63,191,115,.55) !important; }
           if(!v.offsetParent) return; /* 숨김 상태(10월 이벤트 hero)면 영상 2.3MB를 받지 않음 */
           var s = document.createElement('source');
           // 세로로 든 휴대폰·태블릿은 장면마다 주인공이 보이게 다시 잡은 세로판(720×1280), 그 밖은 가로판(1080p)
-          var m = window.matchMedia && window.matchMedia('(max-width:1024px) and (orientation:portrait)').matches;
-          s.src = m ? 'hero-winter-m.mp4' : 'hero-winter.mp4';
+          var mq = function(q){ return window.matchMedia && window.matchMedia(q).matches; };
+          // 세로 휴대폰=4:5 판(영상 위, 글자 아래 배치) / 세로 태블릿=화면 가득 세로판 / 그 밖=가로판
+          s.src = mq('(max-width:768px) and (orientation:portrait)') ? 'hero-winter-45.mp4'
+                : mq('(max-width:1024px) and (orientation:portrait)') ? 'hero-winter-m.mp4' : 'hero-winter.mp4';
           s.type = 'video/mp4';
           v.appendChild(s);
           v.load();
@@ -4398,8 +4413,10 @@ function updateHero() {
   heroCopy.style.opacity = (1 - cp).toFixed(3);
 
   const bgP = Math.max(0, Math.min(1, (p - 0.3) / 0.7));
-  const g = Math.round(255 * (1 - bgP) + 10 * bgP);
-  heroSticky.style.backgroundColor = `rgb(${g},${g},${g})`;
+  /* 2026-12 겨울 대문: 세로 휴대폰은 버건디 바탕에서 시작해 같은 방식으로 어두워진다 */
+  const _b0 = (window.matchMedia && window.matchMedia('(max-width:768px) and (orientation:portrait)').matches) ? [107,15,31] : [255,255,255];
+  const _bc = _b0.map(v => Math.round(v * (1 - bgP) + 10 * bgP));
+  heroSticky.style.backgroundColor = `rgb(${_bc[0]},${_bc[1]},${_bc[2]})`;
 
   // Hero에 영상 배경 → 항상 어두운 톤. nav/cursor는 진입 즉시 light 모드
   mainNav.classList.add('on-dark');

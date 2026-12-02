@@ -397,7 +397,8 @@ nav.on-dark .nav-hamburger span { background: rgba(255,255,255,.85); }
 .nav-logo .nav-logo-w { display: none; }
 nav.on-dark .nav-logo .nav-logo-b { display: none; }
 nav.on-dark .nav-logo .nav-logo-w { display: block; }
-/* 12월 겨울판: 대문 영상 위에서만 산타 모자 로고(1월에 thelx-logo-nav-w.png로 되돌리기) */
+/* 12월 겨울판: 산타 모자 로고, 영상 위=흰 글자판·흰 메뉴 줄=검정 글자판(1월에 thelx-logo-nav-w.png·-b.png로 되돌리기) */
+.nav-logo img.nav-logo-b.nav-logo-xmas { filter: drop-shadow(0 0 .6px rgba(0,0,0,.55)); }
 .nav-logo img.nav-logo-xmas { height: 46px; }
 
 .nav-links {
@@ -3029,7 +3030,7 @@ nav.on-dark .nav-cta { border-color:rgba(63,191,115,.55) !important; }
 <!-- NAV -->
 <nav id="mainNav">
   <a href="#" class="nav-logo" aria-label="THE LX 홈">
-    <img src="thelx-logo-nav-b.png" alt="THE LX" class="nav-logo-b">
+    <img src="thelx-logo-nav-b-xmas.png" alt="THE LX" class="nav-logo-b nav-logo-xmas">
     <img src="thelx-logo-nav-w-xmas.png" alt="" aria-hidden="true" class="nav-logo-w nav-logo-xmas">
   </a>
   <ul class="nav-links">

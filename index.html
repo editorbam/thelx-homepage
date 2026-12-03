@@ -5863,10 +5863,32 @@ window.addEventListener('pageshow', function (e) {
   .evp-card{width:min(240px,calc((100vw - 56px)/2))}
   @media (max-width:1000px) and (min-width:701px){ .evp-card{width:min(240px,calc((100vw - 56px)/2))} }
   @media (max-width:700px){ .evp{width:min(92vw,480px)} .evp-card{width:50%} #evpCard2{border-left:0} .evp-tag{font-size:7px} }
+  /* 2026-12-03 「밤에 운전하는 사람에게」 이벤트 카드 한 장 (popup-config.json 의 only:"night" 일 때만 보임, 그때 테슬라·안심번호 카드는 숨김) */
+  #evpCardN{display:none;background:#03071a;color:#f4f1ea;font-family:'Noto Sans KR',-apple-system,'Helvetica Neue',sans-serif}
+  .evp.only-night #evpCardN{display:block;width:min(340px,calc(100vw - 56px))}
+  .evp.only-night #evpCard2,.evp.only-night #evpCard3{display:none}
+  #evpCardN h2,#evpCardN p{margin:0}
+  .nd-pic{position:absolute;left:0;right:0;bottom:0;aspect-ratio:1080/984;background:url(night/popup-three-drivers.jpg) center/cover no-repeat;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 34%);mask-image:linear-gradient(to bottom,transparent 0,#000 34%)}
+  .nd-logo{position:absolute;left:7%;top:4.6%;width:21cqw;height:auto;display:block}
+  .nd-en{position:absolute;left:7%;top:17.2%;font-size:2.35cqw;letter-spacing:.3em;color:rgba(244,241,234,.78);white-space:nowrap}
+  .nd-h{position:absolute;left:7%;top:20.4%;font-size:9.6cqw;font-weight:900;line-height:1.16;letter-spacing:-.035em;white-space:nowrap}
+  .nd-gift{position:absolute;left:7%;top:40.6%;font-size:5.3cqw;font-weight:900;letter-spacing:-.03em;color:#f6d9a0;white-space:nowrap}
+  .nd-date{position:absolute;left:7%;top:47.4%;font-size:2.9cqw;font-weight:500;color:rgba(244,241,234,.86);white-space:nowrap}
+  .nd-cta{position:absolute;left:7%;bottom:5.2%;font-size:3.1cqw;font-weight:500;color:#fff;text-shadow:0 1px 10px rgba(3,7,26,.9)}
+  @media (max-width:700px){ .evp.only-night{width:min(86vw,360px)} .evp.only-night #evpCardN{width:100%} }
 </style>
 <div class="evp-back" id="evpBack" role="dialog" aria-modal="true" aria-label="테슬라 오너 · 안심번호 안내" hidden>
   <div class="evp">
    <div class="evp-cards">
+    <a class="evp-card" id="evpCardN" href="night/" aria-label="밤에 운전하는 사람에게 이벤트 페이지로 이동">
+      <div class="nd-pic" aria-hidden="true"></div>
+      <img class="nd-logo" src="night/logo-santa-hat.png" alt="THE LX">
+      <p class="nd-en">NOT ONLY SANTA DRIVES AT NIGHT.</p>
+      <h2 class="nd-h">밤에 운전하는<br>사람에게</h2>
+      <p class="nd-gift">커피 500잔을 보냅니다.</p>
+      <p class="nd-date">12월 3일 ~ 12월 31일</p>
+      <span class="nd-cta">자세히 보기 →</span>
+    </a>
     <a class="evp-card" id="evpCard2" href="tesla.html" aria-label="테슬라 오너 페이지로 이동">
       <div class="evp-tag">FOR TESLA OWNERS</div>
       <div class="tp-stage" id="tpStage" aria-hidden="true">
@@ -5921,8 +5943,11 @@ window.addEventListener('pageshow', function (e) {
     document.getElementById('evpCard2').href=cfg.link2||'tesla.html';
     document.getElementById('evpCard3').href=cfg.link3||'safenumber.html';
     [document.getElementById('evpCard2'),document.getElementById('evpCard3')].forEach(function(c){ c.addEventListener('click',function(){ try{ sessionStorage.setItem('evp:'+cfg.id+':closed','1'); }catch(e){} }); });
+    var nightOnly=cfg.only==='night', cardN=document.getElementById('evpCardN');
+    if(nightOnly){ back.querySelector('.evp').classList.add('only-night'); back.setAttribute('aria-label','밤에 운전하는 사람에게 이벤트 안내');
+      if(cardN){ cardN.href=cfg.linkN||'night/'; cardN.addEventListener('click',function(){ try{ sessionStorage.setItem('evp:'+cfg.id+':closed','1'); }catch(e){} }); } }
     back.hidden=false; setTimeout(function(){ back.classList.add('on'); }, 30);
-    startTesla(); startSafe();
+    if(!nightOnly){ startTesla(); startSafe(); }
     function close(){ if(stopAnim) stopAnim(); if(stopTesla) stopTesla(); if(stopSafe) stopSafe(); back.classList.remove('on');
       setTimeout(function(){ back.hidden=true; if(back.parentNode) back.parentNode.removeChild(back); },380);
       document.removeEventListener('keydown',onKey);

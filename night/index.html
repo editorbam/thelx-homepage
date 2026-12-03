@@ -237,6 +237,15 @@ body{font-family:"Pretendard Variable","Pretendard","Noto Sans KR",-apple-system
 .cond b{font-weight:800;color:var(--gold);margin-right:.5em}
 .offer em{font-style:normal;color:var(--gold)}
 .btn .ic{width:1.2em;height:1.2em;vertical-align:-.24em;margin-right:.5em}
+/* 2026-12-03 휴대폰: 영상 위아래를 배경색으로 풀어 구역 경계선이 보이지 않게(PC와 같은 효과) */
+@media(max-width:820px){
+ .pic::before,.pic::after,.film-pic::before,.film-pic::after{content:"";display:block;position:absolute;left:0;right:0;z-index:1;pointer-events:none}
+ .pic::before{top:0;height:24%;background:linear-gradient(180deg,#050a1a 0,rgba(5,10,26,.72) 30%,rgba(5,10,26,.3) 65%,rgba(5,10,26,0) 100%)}
+ .pic::after{bottom:0;height:30%;background:linear-gradient(180deg,rgba(5,10,26,0) 0,rgba(5,10,26,.35) 40%,rgba(5,10,26,.78) 72%,#050a1a 100%)}
+ .two .pic::after{background:linear-gradient(180deg,rgba(11,30,57,0) 0,rgba(11,30,57,.35) 40%,rgba(11,30,57,.78) 72%,#0b1e39 100%)}
+ .film-pic::before{top:0;height:24%;background:linear-gradient(180deg,#0b1e39 0,rgba(11,30,57,.72) 30%,rgba(11,30,57,.3) 65%,rgba(11,30,57,0) 100%)}
+ .film-pic::after{bottom:0;height:30%;background:linear-gradient(180deg,rgba(11,30,57,0) 0,rgba(11,30,57,.35) 40%,rgba(11,30,57,.78) 72%,#0b1e39 100%)}
+}
 </style>
 </head>
 <body>

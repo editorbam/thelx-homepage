@@ -259,14 +259,93 @@ body{font-family:"Pretendard Variable","Pretendard","Noto Sans KR",-apple-system
 .btn-ico .ic{margin:0;width:46%;height:46%;vertical-align:0}
 .cta-row .btns{flex-direction:row}
 @media(max-width:820px){.btn-ico{width:47px;height:47px;padding:0}}
+
+/* 2026-12-03 메뉴 줄: 대문(index.html) 메뉴 줄 문법 그대로(52px 고정 줄·14px 글자·알약 예약 버튼·햄버거), 색만 이 페이지의 밤색·크림색 */
+nav#mainNav{position:fixed;top:0;left:0;right:0;z-index:500;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;background:rgba(5,10,26,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:.5px solid rgba(244,241,234,.1)}
+.nav-logo{display:flex;align-items:center;transition:opacity .2s;position:relative}
+.nav-logo:hover{opacity:.65}
+.nav-logo img{height:46px;width:auto;display:block}
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
+.nav-links a{font-size:14px;font-weight:400;color:var(--cream);text-decoration:none;transition:opacity .2s;letter-spacing:-.01em;white-space:nowrap}
+.nav-links a:hover{opacity:.7}
+.nav-links a.is-here{font-weight:600}
+.nav-links a.nav-appendix{font-size:12px;opacity:.62;padding-left:1.4rem;border-left:.5px solid currentColor;letter-spacing:0}
+.nav-links a.nav-appendix:hover{opacity:.85}
+.nav-right{display:flex;align-items:center;gap:1.6rem}
+.nav-cta{font-size:12px;font-weight:400;letter-spacing:.12em;text-decoration:none;color:var(--cream);border:.5px solid rgba(244,241,234,.3);padding:.5rem 1.2rem;border-radius:980px;white-space:nowrap}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:6px;z-index:600;position:relative;cursor:pointer}
+.nav-hamburger::after{content:'';position:absolute;inset:-9px}
+.nav-hamburger span{display:block;width:22px;height:1.5px;background:var(--cream);transition:transform .3s,opacity .3s}
+.nav-hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.nav-hamburger.open span:nth-child(2){opacity:0}
+.nav-hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;inset:0;background:var(--night);z-index:490;flex-direction:column;align-items:center;gap:2.4rem;opacity:0;pointer-events:none;transition:opacity .35s ease;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:2rem 1rem}
+.mobile-menu a:first-child{margin-top:auto}
+.mobile-menu a:last-child{margin-bottom:auto}
+.mobile-menu.open{opacity:1;pointer-events:auto}
+.mobile-menu a{font-size:clamp(1.6rem,8vw,2.8rem);font-weight:200;letter-spacing:.06em;color:rgba(244,241,234,.85);text-decoration:none}
+.mobile-menu a.nav-appendix{font-size:clamp(1.05rem,4.6vw,1.5rem);opacity:.5}
+/* 12월 겨울판: 대문 메뉴 줄과 같은 초록(1월에 대문 되돌릴 때 이 두 줄도 삭제) */
+.nav-links a,.nav-links a.nav-appendix,.nav-cta{color:#3FBF73;opacity:1}
+.nav-cta{border-color:rgba(63,191,115,.55)}
+@media(max-width:1180px){
+ nav#mainNav{padding:0 1.25rem}
+ .nav-links,.nav-cta{display:none}
+ .nav-hamburger{display:flex}
+ .mobile-menu{display:flex}
+ body.menu-open{overflow:hidden}
+ body.menu-open nav#mainNav{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:none}
+}
+@media(max-width:820px){body{padding-top:52px}}
 </style>
 </head>
 <body>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../index.html" onclick="closeMobileMenu()">홈</a>
+  <a href="../index.html#why-story" onclick="closeMobileMenu()">브랜드</a>
+  <a href="../technology.html" onclick="closeMobileMenu()">기술</a>
+  <a href="./" onclick="closeMobileMenu()" style="font-weight:600;">이벤트</a>
+  <a href="../index.html#products" onclick="closeMobileMenu()">제품소개</a>
+  <a href="../recommend.html" onclick="closeMobileMenu()">필름추천</a>
+  <a href="../pricing.html" onclick="closeMobileMenu()">가격</a>
+  <a href="../stores.html" onclick="closeMobileMenu()">시공점</a>
+  <a href="../warranty.html" onclick="closeMobileMenu()">보증서</a>
+  <a href="../as.html" onclick="closeMobileMenu()">A/S</a>
+  <a href="../faq.html" onclick="closeMobileMenu()">FAQ</a>
+  <a href="../heat.html" onclick="closeMobileMenu()" class="nav-appendix">열차단의 원리</a>
+  <a href="../tesla.html" onclick="closeMobileMenu()" class="nav-appendix">테슬라 썬팅</a>
+  <a href="../safenumber.html" onclick="closeMobileMenu()" class="nav-appendix">안심번호</a>
+  <a href="../index.html#booking" onclick="closeMobileMenu()">예약하기</a>
+</div>
+<nav id="mainNav">
+  <a href="../index.html" class="nav-logo" aria-label="THE LX 홈"><img src="logo-nav-santa-white.png" alt="THE LX"></a>
+  <ul class="nav-links">
+    <li><a href="../index.html#why-story">브랜드</a></li>
+    <li><a href="../technology.html">기술</a></li>
+    <li><a href="./" class="is-here">이벤트</a></li>
+    <li><a href="../index.html#products">제품소개</a></li>
+    <li><a href="../recommend.html">필름추천</a></li>
+    <li><a href="../pricing.html">가격</a></li>
+    <li><a href="../stores.html">시공점</a></li>
+    <li><a href="../warranty.html">보증서</a></li>
+    <li><a href="../as.html">A/S</a></li>
+    <li><a href="../faq.html">FAQ</a></li>
+    <li><a href="../heat.html" class="nav-appendix">열차단의 원리</a></li>
+    <li><a href="../tesla.html" class="nav-appendix">테슬라 썬팅</a></li>
+    <li><a href="../safenumber.html" class="nav-appendix">안심번호</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="../index.html#booking" class="nav-cta">예약</a>
+    <button class="nav-hamburger" id="navHamburger" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+  </div>
+</nav>
 <!-- 1. 누구에게, 무엇을: 눈길의 세 운전자 -->
 <section class="one">
+  <!-- 2026-12-03 메뉴 줄 추가로 로고는 메뉴 줄 안으로 옮김. 되돌릴 때 아래 줄 주석 풀고 nav#mainNav·mobile-menu 삭제
   <header class="top"><a class="top-logo" href="../" aria-label="THE LX 홈페이지로"><img src="logo-santa-hat.png" alt="산타 모자를 쓴 THE LX 로고"><img src="logo-sub-solargard-premium.png" alt="by Solar Gard PREMIUM"></a></header>
+  -->
   <div class="pic">
-    <video class="vid" src="scene-three-drivers-10s.mp4" poster="scene-three-drivers-wide.jpg" autoplay muted loop playsinline aria-label="눈 내리는 밤길을 달리는 세 대. 산타가 운전하는 흰 차, 배달 오토바이, 작은 트럭"></video>
+    <video class="vid" src="scene-three-drivers-10s.mp4" poster="scene-three-drivers-first-frame.jpg" autoplay muted loop playsinline aria-label="눈 내리는 밤길을 달리는 세 대. 산타가 운전하는 흰 차, 배달 오토바이, 작은 트럭"></video>
   </div>
   <div class="veil"></div>
   <div class="copy">
@@ -377,6 +456,13 @@ var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){});})();
   size();addEventListener('resize',size);
   new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!on){on=true;last=performance.now();requestAnimationFrame(tick);}else if(!v){on=false;}}).observe(c);
 })();
+</script>
+<script>
+/* 메뉴 줄 휴대폰 메뉴: 대문과 같은 동작 */
+(function(){var h=document.getElementById('navHamburger'),m=document.getElementById('mobileMenu');if(!h||!m)return;
+window.closeMobileMenu=function(){h.classList.remove('open');m.classList.remove('open');document.body.classList.remove('menu-open');};
+h.addEventListener('click',function(){if(h.classList.contains('open')){window.closeMobileMenu();return;}h.classList.add('open');m.classList.add('open');document.body.classList.add('menu-open');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')window.closeMobileMenu();});})();
 </script>
 </body>
 </html>

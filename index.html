@@ -5671,6 +5671,8 @@ window.addEventListener('pageshow', function (e) {
     var btn   = document.getElementById('heroSound');
     var label = document.getElementById('heroSoundLabel');
     if(!audio || !btn) return;
+    // 음악을 틀고 있는 바깥 페이지 안에 끼워져 열렸다면(bgm-nav.js) 자기 음악은 켜지 않는다 — 소리가 두 번 겹치지 않게 (2026-12-10)
+    try { if(window.top !== window.self && window.top.__bgmShell){ btn.style.display = 'none'; return; } } catch(e){}
     // 모바일 포함 전 기기 동작 — 음소거는 audio.muted(iOS도 됨), 음량은 파일에 이미 반영
     var TARGET = 1.0;           // 파일 자체를 은은한 음량으로 구웠으므로 재생 볼륨은 최대
     var started = false, fadeTimer = null;
@@ -6068,5 +6070,6 @@ function tick(t){if(dead)return;var dt=Math.min(.05,(t-last)/1000||0);last=t;ctx
   vids.forEach(function (v) { io.observe(v); });
 })();
 </script>
+<script src="bgm-nav.js?v=1"></script>
 </body>
 </html>

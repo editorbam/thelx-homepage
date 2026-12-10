@@ -84,19 +84,24 @@
     });
   }
 
-  function onLoad() {
-    var href, title;
+  // 끼워진 페이지를 0.2초마다 살핀다 — 그릴 준비가 되면 바로 보여 주고(무거운 페이지를 끝까지 기다리지 않음),
+  // 그 안에서 이동하면 주소창·제목을 맞춘다
+  var watchT = null;
+  function watch() {
+    if (!frame) return;
+    var href, doc;
     try {
       href = frame.contentWindow.location.href;
-      if (href === 'about:blank') return;
-      title = frame.contentDocument.title;
+      doc = frame.contentDocument;
     } catch (e) { return; }
-    clearTimeout(failT);
-    showShell();
-    frame.style.visibility = '';
-    document.body.classList.remove('bgm-hide-btn');
-    if (title) document.title = title;
-    // 끼워진 페이지 안에서 이동하면 주소창을 그 페이지에 맞춘다
+    if (!href || href === 'about:blank' || !doc || !doc.body || doc.readyState === 'loading') return;
+    if (!root.classList.contains('bgm-shell') || frame.style.visibility === 'hidden') {
+      clearTimeout(failT);
+      showShell();
+      frame.style.visibility = '';
+      document.body.classList.remove('bgm-hide-btn');
+    }
+    if (doc.title && document.title !== doc.title) document.title = doc.title;
     if (location.href !== href) { try { history.replaceState({ bgm: 1, url: href }, '', href); } catch (e) {} }
   }
 
@@ -108,9 +113,11 @@
     frame.id = 'bgmFrame';
     frame.title = 'THE LX';
     frame.style.visibility = 'hidden';      // 다 뜰 때까지는 지금 화면을 그대로 보여 준다
-    frame.addEventListener('load', onLoad);
+    frame.addEventListener('load', watch);
     frame.src = url;
     document.body.appendChild(frame);
+    clearInterval(watchT);
+    watchT = setInterval(watch, 200);
     clearTimeout(failT);
     failT = setTimeout(function () {         // 10초 안에 못 띄우면 보통 이동으로 물러난다
       if (!root.classList.contains('bgm-shell')) location.reload();
@@ -120,6 +127,7 @@
   function exit() {
     if (!frame && !root.classList.contains('bgm-shell')) return;
     clearTimeout(failT);
+    clearInterval(watchT);
     window.__bgmShell = false;
     if (frame) { frame.parentNode.removeChild(frame); frame = null; }
     root.classList.remove('bgm-shell');

@@ -1,11 +1,12 @@
 {
   "enabled": true,
-  "id": "night-driver-2026-12",
-  "only": "night",
+  "id": "night-safe-2026-12",
+  "only": "night+safe",
   "linkN": "night/",
   "link2": "tesla.html",
   "link3": "safenumber.html",
-  "start": "2026-12-03",
-  "end": "2026-12-31",
-  "note": "12/3 「밤에 운전하는 사람에게」 이벤트 카드 한 장(only=night → 테슬라·안심번호 카드는 숨김). 12/31 뒤 자동으로 안 뜸. 끄기=enabled false. 직전 설정(팝업 꺼짐, 테슬라+안심번호 두 장)=popup-config.json.bak20261203night"
+  "start": "2026-12-16",
+  "endN": "2026-12-31",
+  "end": "",
+  "note": "12/16 커피 이벤트 + 안심번호 두 장. 이벤트 카드는 endN(12/31) 뒤 자동으로 빠지고 안심번호 한 장만 남음. 끄기=enabled false. 직전 설정(이벤트 한 장)=popup-config.json.bak20261216safe"
 }
